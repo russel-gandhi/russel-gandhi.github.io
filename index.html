@@ -1,0 +1,40 @@
+---
+layout: default
+---
+
+<section class="home-intro wrap" aria-labelledby="home-title">
+  <h1 id="home-title">{{ site.title }}</h1>
+  <p>I write about machine learning, computer vision, and the experiments behind them.</p>
+</section>
+
+<section class="writing wrap" aria-labelledby="writing-title">
+  <h2 id="writing-title" class="section-label">Writing</h2>
+  {% for post in site.posts %}
+    {% if forloop.first %}
+      <article class="featured">
+        <div class="featured-copy">
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+          <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+          <p>{{ post.description | escape }}</p>
+          <a class="read-link" href="{{ post.url | relative_url }}" aria-label="Read {{ post.title | escape }}">Read the article <span aria-hidden="true">↗</span></a>
+        </div>
+        {% if post.feature %}
+          <div class="feature-art">
+            {% if post.feature.budget == "1%" %}<div class="weight-grid" aria-hidden="true"></div>{% endif %}
+            <div class="feature-note">
+              <strong>{{ post.feature.budget }}</strong>
+              <span>of student weights kept</span>
+            </div>
+            <div class="feature-result"><strong>{{ post.feature.accuracy }}</strong> test accuracy</div>
+          </div>
+        {% endif %}
+      </article>
+    {% else %}
+      <article class="archive-item">
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+        <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+        <p>{{ post.description | escape }}</p>
+      </article>
+    {% endif %}
+  {% endfor %}
+</section>

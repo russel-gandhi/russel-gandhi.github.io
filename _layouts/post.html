@@ -1,0 +1,20 @@
+---
+layout: default
+---
+
+<article class="post">
+  <header class="post-header reading-width">
+    <a class="back-link" href="{{ '/' | relative_url }}"><span aria-hidden="true">←</span> All writing</a>
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.description %}<p class="post-description">{{ page.description | escape }}</p>{% endif %}
+    <div class="post-meta">
+      <span>{{ site.author }}</span>
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+    </div>
+    {% if page.collaborators %}<p class="post-credit">A project with {{ page.collaborators | escape }}</p>{% endif %}
+  </header>
+
+  <div class="reading-width prose post-body">
+    {{ content }}
+  </div>
+</article>
